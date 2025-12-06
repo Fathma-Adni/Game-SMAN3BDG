@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TRUE HAPPINESS QUEST - Revolusi Industri 4.0</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Playfair+Display:wght@400;700&family=Raleway:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="screen intro-screen active">
+        <div class="intro-content">
+            <div class="title-container">
+                <h1 class="main-title">TRUE HAPPINESS QUEST</h1>
+                <div class="title-underline"></div>
+                <h2 class="subtitle">Revolusi Industri 4.0 & Pencarian Kebahagiaan Sejati</h2>
+            </div>
+            
+            <div class="intro-text">
+                <p>Di era <span class="highlight">Revolusi Industri 4.0</span>, teknologi digital telah mengubah cara kita hidup, bekerja, dan berbelanja. Algoritma mengetahui keinginan kita sebelum kita sendiri menyadarinya.</p>
+                
+                <p>Iklan yang dipersonalisasi, notifikasi tak henti, dan janji kebahagiaan instan telah menciptakan budaya <span class="highlight">konsumsi berlebihan</span>. Tetapi apakah kebahagiaan sejati benar-benar datang dari barang-barang yang kita beli?</p>
+                
+                <p>Dalam game edukatif ini, Anda akan menjalani kehidupan dua karakter berbeda dan menemukan jawabannya sendiri tentang makna kebahagiaan di era digital.</p>
+            </div>
+            
+            <div class="button-container">
+                <button class="start-btn" id="startBtn">
+                    <span>Mulai Perjalanan</span>
+                    <div class="btn-sparkle"></div>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('startBtn').addEventListener('click', function() {
+            document.querySelector('.intro-screen').classList.add('fade-out');
+            setTimeout(() => {
+                window.location.href = 'character-select.html';
+            }, 800);
+        });
+    </script>
+</body>
+</html>

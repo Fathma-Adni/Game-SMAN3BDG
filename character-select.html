@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pilih Karakter - True Happiness Quest</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Playfair+Display:wght@400;700&family=Raleway:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+<script src="game-state.js"></script>
+<script>
+    // Setup character selection
+    document.querySelectorAll('.select-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            const character = this.getAttribute('data-character');
+            GameState.currentCharacter = character;
+            GameState.currentScene = 1;
+            GameState.day = 1;
+            saveGameState();
+            
+            document.querySelector('.character-select-screen').classList.add('fade-out');
+            setTimeout(() => {
+                window.location.href = `${character}-scene1.html`;
+            }, 800);
+        });
+    });
+</script>
+    <div class="screen character-select-screen active">
+        <div class="character-selection-header">
+            <h1 class="main-title">PILIH KARAKTER ANDA</h1>
+            <h2 class="subtitle">Jalani kehidupan berbeda di era Revolusi Industri 4.0</h2>
+        </div>
+        
+        <div class="character-options">
+            <div class="character-card">
+                <div class="character-avatar">
+                    <img src="profile-adni.jpeg" alt="Adni">
+                </div>
+                <div class="character-info">
+                    <h2>ADNI</h2>
+                    <p class="character-tagline">Profesional Muda di Era Digital</p>
+                    <p>Seorang profesional sukses dengan gaya hidup urban. Terus dikelilingi godaan konsumsi digital dan tekanan sosial media.</p>
+                    <div class="character-stats">
+                        <span>💰 Uang: Rp100.000.000</span>
+                        <span>😊 Kebahagiaan: 50</span>
+                    </div>
+                </div>
+                <button class="select-btn" data-character="adni">
+                    Pilih Adni
+                </button>
+            </div>
+            
+            <div class="character-card">
+                <div class="character-avatar">
+                    <img src="profile-irma.jpeg" alt="Irma">
+                </div>
+                <div class="character-info">
+                    <h2>IRMA</h2>
+                    <p class="character-tagline">Guru dengan Gaya Hidup Sederhana</p>
+                    <p>Seorang guru yang menemukan kebahagiaan dalam hal-hal sederhana. Hidup bermakna di tengah hiruk-pikuk dunia digital.</p>
+                    <div class="character-stats">
+                        <span>💰 Uang: Rp200.000</span>
+                        <span>😊 Kebahagiaan: 75</span>
+                    </div>
+                </div>
+                <button class="select-btn" data-character="irma">
+                    Pilih Irma
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="game-state.js"></script>
+    <script>
+        document.querySelectorAll('.select-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const character = this.getAttribute('data-character');
+                GameState.currentCharacter = character;
+                GameState.currentScene = 1;
+                GameState.day = 1;
+                saveGameState();
+                
+                document.querySelector('.character-select-screen').classList.add('fade-out');
+                setTimeout(() => {
+                    window.location.href = `${character}-scene1.html`;
+                }, 800);
+            });
+        });
+    </script>
+</body>
+</html>
